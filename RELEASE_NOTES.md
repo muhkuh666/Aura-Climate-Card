@@ -1,3 +1,19 @@
+## 🇬🇧 Aura Climate Card v2.4.0 – colour schemes
+
+- New colour schemes shared by the whole card family: **Gold, Aurora, Ember, Inferno, Muspelheim, Frost (light), Frost (blue), Midnight (minimal)** – plus, as before, **Automatic (HA theme), Light, Dark**
+- Selectable in the visual editor, applies to this card only
+- Existing configurations look exactly as before
+
+## 🇩🇪 Aura Climate Card v2.4.0 – Farbschemata
+
+- Neue Farbschemata für die ganze Kartenfamilie: **Gold, Nordlicht, Glut, Inferno, Muspelheim, Frost (hell), Frost (blau), Midnight (schlicht)** – dazu wie bisher **Automatisch (HA-Theme), Hell, Dunkel**
+- Im visuellen Editor wählbar, gilt nur für diese Karte
+- Bestehende Konfigurationen sehen unverändert aus
+
+☕ Gefällt dir die Karte? / Like the card? → [Buy Me a Coffee](https://buymeacoffee.com/muhkuh666)
+
+---
+
 ## 🇬🇧 Aura Climate Card v2.3.0 – color scheme
 
 - New option `theme`: `auto` (follows the Home Assistant theme, default), `dark` or `light` – applies to this card only
