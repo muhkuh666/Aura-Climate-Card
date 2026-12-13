@@ -81,6 +81,7 @@ Everything below can also be set in the **visual editor** (sections: Outdoor sen
 | `title` | Indoor climate | Card title |
 | `layout` | `tabs` | `tabs` or `grid` |
 | `language` | `auto` | `auto`, `de`, `en` |
+| `theme` | `auto` | Color scheme: `auto` (follows the HA theme), `dark` or `light` (applies to this card only) |
 | `default_room` | `1` | Room shown first (number) |
 | `tap_action` | `more-info` | `more-info` or `none` |
 | `outdoor_temperature` / `outdoor_humidity` | – | Outdoor sensors (strongly recommended) |

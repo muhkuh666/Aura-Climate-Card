@@ -2,7 +2,19 @@
  * Aura Climate Card – Raumklima, Schimmelrisiko & Lüftungsempfehlung für Home Assistant
  * MIT © muhkuh666 – https://github.com/muhkuh666/Aura-Climate-Card
  */
-const AURA_VERSION = "2.2.0";
+const AURA_VERSION = "2.3.0";
+
+/* Farbschema: auto = HA-Theme, dark/light = fest nur für diese Karte */
+function auraThemeCss(t) {
+  if (t === "dark")
+    return `:host{--primary-text-color:#e6e8eb;--secondary-text-color:#9aa3ad;--card-background-color:#1c2026;--ha-card-background:#1c2026;--divider-color:rgba(255,255,255,.12);--secondary-background-color:#262b33;color-scheme:dark}
+      ha-card{background:#1c2026 !important;color:#e6e8eb}`;
+  if (t === "light")
+    return `:host{--primary-text-color:#1d2229;--secondary-text-color:#6b7480;--card-background-color:#ffffff;--ha-card-background:#ffffff;--divider-color:rgba(0,0,0,.1);--secondary-background-color:#eef0f3;color-scheme:light}
+      ha-card{background:#ffffff !important;color:#1d2229}`;
+  return "";
+}
+
 
 /* ------------------------------------------------------------------ */
 /*  Texte                                                              */
@@ -300,6 +312,7 @@ const AURA_I18N = {
 
 const AURA_DEFAULTS = {
   layout: "tabs",
+  theme: "auto",
   language: "auto",
   default_room: 1,
   tap_action: "more-info",
@@ -2302,6 +2315,7 @@ hy = [10, 90];
 
   _css(col) {
     return `
+    ${auraThemeCss(this._config.theme)}
     :host{--card-bg:var(--ha-card-background,var(--card-background-color,#fff));--soft:color-mix(in srgb,var(--primary-text-color) 6%,transparent);--soft2:color-mix(in srgb,var(--primary-text-color) 11%,transparent);
       --ok:${col.ok};--warn:${col.warn};--alarm:${col.alarm};--info:${col.info};--hum:${col.hum};--temp:${col.temp}}
     ha-card{padding:16px;overflow:hidden;color:var(--primary-text-color);font-size:${Math.max(60, Math.min(160, Number(this._config.font_scale) || 100))}%}
@@ -2566,6 +2580,10 @@ const ED_I18N = {
     l_grid: "Raster (alle Räume)",
     language: "Sprache",
     lang_auto: "Automatisch",
+    theme: "Farbschema",
+    th_auto: "Automatisch (HA-Theme)",
+    th_dark: "Dunkel",
+    th_light: "Hell",
     outdoor: "Außensensoren",
     outdoor_temperature: "Außentemperatur",
     outdoor_humidity: "Außenluftfeuchte",
@@ -2712,6 +2730,10 @@ const ED_I18N = {
     l_grid: "Grid (all rooms)",
     language: "Language",
     lang_auto: "Automatic",
+    theme: "Color scheme",
+    th_auto: "Automatic (HA theme)",
+    th_dark: "Dark",
+    th_light: "Light",
     outdoor: "Outdoor sensors",
     outdoor_temperature: "Outdoor temperature",
     outdoor_humidity: "Outdoor humidity",
@@ -2822,6 +2844,7 @@ class AuraClimateCardEditor extends HTMLElement {
         schema: [
           { name: "layout", selector: { select: { mode: "dropdown", options: [{ value: "tabs", label: l.l_tabs }, { value: "grid", label: l.l_grid }] } } },
           { name: "language", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: l.lang_auto }, { value: "de", label: "Deutsch" }, { value: "en", label: "English" }] } } },
+          { name: "theme", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: l.th_auto }, { value: "dark", label: l.th_dark }, { value: "light", label: l.th_light }] } } },
           num("default_room", 1, 50, 1),
           { name: "tap_action", selector: { select: { mode: "dropdown", options: [{ value: "more-info", label: l.ta_more }, { value: "none", label: l.ta_none }] } } },
         ],

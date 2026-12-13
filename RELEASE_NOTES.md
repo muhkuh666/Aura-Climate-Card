@@ -1,3 +1,19 @@
+## 🇬🇧 Aura Climate Card v2.3.0 – color scheme
+
+- New option `theme`: `auto` (follows the Home Assistant theme, default), `dark` or `light` – applies to this card only
+- Selectable in the visual editor ("Color scheme")
+- Existing configurations look exactly as before
+
+## 🇩🇪 Aura Climate Card v2.3.0 – Farbschema
+
+- Neue Option `theme`: `auto` (folgt dem Home-Assistant-Theme, Standard), `dark` (dunkel) oder `light` (hell) – gilt nur für diese Karte
+- Im visuellen Editor wählbar („Farbschema“)
+- Bestehende Konfigurationen sehen unverändert aus
+
+☕ Gefällt dir die Karte? / Like the card? → [Buy Me a Coffee](https://buymeacoffee.com/muhkuh666)
+
+---
+
 ## 🇬🇧 Aura Climate Card v2.2.0 – several windows & doors
 
 - `window` now accepts **one or several** window sensors, new option `door` for **outside doors** (terrace, balcony) – also several
